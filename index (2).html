@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sama Ali | Data Analysis &amp; AI</title>
+<meta name="description" content="Sama Ali. Data analysis and AI for small businesses.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="main.css">
+<style>
+html,body{margin:0;background:#0c1a14}
+.pf-video{background:#0c1a14;position:relative}
+.pf-video video{display:block;width:100%;max-height:78vh;object-fit:cover;background:#0c1a14}
+.pf-video-bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px 16px;background:#0c1a14}
+.pf-video-bar button{background:#14432f;color:#eaf3ee;border:0;border-radius:999px;width:42px;height:42px;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s ease}
+.pf-video-bar button:hover{background:#1c5c40}
+.pf-video-bar span{color:#9fb5a8;font:13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:640px){.pf-video video{max-height:52vh}}
+</style>
+</head>
+<body>
+<div class="pf-video">
+  <video id="pfVideo" autoplay muted loop playsinline preload="metadata">
+    <source src="Sama-Ali-Portfolio-Walkthrough-v2-bc55b0e8.mp4" type="video/mp4">
+  </video>
+  <div class="pf-video-bar">
+    <button id="pfToggle" type="button" aria-label="Play or pause">❚❚</button>
+    <button id="pfSound" type="button" aria-label="Turn sound on or off">🔇</button>
+    <span>Portfolio walkthrough</span>
+  </div>
+</div>
+<div id="root"></div>
+<script src="main.js"></script>
+<script>
+(function(){
+  var v = document.getElementById('pfVideo');
+  var t = document.getElementById('pfToggle');
+  var s = document.getElementById('pfSound');
+  if (!v || !t || !s) return;
+  t.addEventListener('click', function(){
+    if (v.paused) { v.play(); t.textContent = '❚❚'; }
+    else { v.pause(); t.textContent = '▶'; }
+  });
+  s.addEventListener('click', function(){
+    v.muted = !v.muted;
+    s.textContent = v.muted ? '🔇' : '🔊';
+  });
+})();
+</script>
+</body>
+</html>
