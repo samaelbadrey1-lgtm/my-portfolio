@@ -9,47 +9,35 @@
 <link rel="stylesheet" href="main.css">
 <style>
 html,body{margin:0;background:#0c1a14}
-.pf-wrap{background:#0c1a14;padding:18px 16px 26px;display:flex;justify-content:center}
-.pf-player{position:relative;width:100%;max-width:900px;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.pf-player video{display:block;width:100%;max-height:76vh;background:#000}
-.pf-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:24px;cursor:pointer;display:none}
-.pf-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font:13px/1 system-ui,sans-serif}
-.pf-ctl button{background:none;border:0;color:#fff;font-size:15px;cursor:pointer;padding:4px}
-#seek{flex:1;height:4px;-webkit-appearance:none;appearance:none;background:rgba(255,255,255,.35);border-radius:99px;outline:none}
-#seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;cursor:pointer}
-#seek::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff;cursor:pointer}
-#time{min-width:42px;text-align:center;opacity:.9}
+#pfv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;z-index:-1}
+#pfbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:10px;width:min(680px,calc(100% - 24px));padding:9px 14px;border-radius:999px;background:rgba(12,26,20,.92);border:1px solid rgba(159,181,168,.25);box-shadow:0 10px 30px rgba(0,0,0,.45);color:#eaf3ee;font:13px/1 system-ui,sans-serif}
+#pfbar button{background:none;border:0;color:#eaf3ee;font-size:15px;cursor:pointer;padding:2px}
+#pfseek{flex:1;height:4px;-webkit-appearance:none;appearance:none;background:rgba(234,243,238,.3);border-radius:99px;outline:none}
+#pfseek::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#eaf3ee;cursor:pointer}
+#pfseek::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#eaf3ee;cursor:pointer}
+#pftime{min-width:38px;text-align:center;opacity:.85}
 </style>
 </head>
 <body>
-<div class="pf-wrap">
-  <div class="pf-player">
-    <video id="pfv" autoplay muted loop playsinline preload="metadata">
-      <source src="Sama-Ali-Portfolio-Walkthrough-v2-bc55b0e8.mp4" type="video/mp4">
-    </video>
-    <button class="pf-big" id="pfbig" aria-label="Play">▶</button>
-    <div class="pf-ctl">
-      <button id="pft" aria-label="Play or pause">❚❚</button>
-      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
-      <span id="time">0:00</span>
-      <button id="pfm" aria-label="Sound on or off">🔇</button>
-      <button id="pff" aria-label="Fullscreen">⛶</button>
-    </div>
-  </div>
-</div>
+<video id="pfv" loop playsinline preload="metadata">
+  <source src="Sama-Ali-Portfolio-Walkthrough-v2-bc55b0e8.mp4" type="video/mp4">
+</video>
 <div id="root"></div>
 <script src="main.js"></script>
+<div id="pfbar">
+  <button id="pft" aria-label="Play or pause">▶</button>
+  <input id="pfseek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+  <span id="pftime">0:00</span>
+  <button id="pfm" aria-label="Sound on or off">🔊</button>
+</div>
 <script>
 (function(){
-var v=document.getElementById('pfv'),t=document.getElementById('pft'),m=document.getElementById('pfm'),f=document.getElementById('pff'),s=document.getElementById('seek'),tm=document.getElementById('time'),b=document.getElementById('pfbig');
+var v=document.getElementById('pfv'),t=document.getElementById('pft'),m=document.getElementById('pfm'),s=document.getElementById('pfseek'),tm=document.getElementById('pftime');
 if(!v)return;
-function fmt(x){var m=Math.floor(x/60),q=Math.floor(x%60);return m+':'+(q<10?'0':'')+q}
-function sync(){if(v.duration){s.value=Math.round(v.currentTime/v.duration*1000);tm.textContent=fmt(v.currentTime)}b.style.display=v.paused?'block':'none'}
-t.onclick=function(){v.paused?v.play():v.pause();sync()};
-b.onclick=function(){v.play()};
-v.onclick=function(){v.paused?v.play():v.pause();sync()};
+function fmt(x){var a=Math.floor(x/60),b=Math.floor(x%60);return a+':'+(b<10?'0':'')+b}
+function sync(){if(v.duration){s.value=Math.round(v.currentTime/v.duration*1000);tm.textContent=fmt(v.currentTime)}t.textContent=v.paused?'▶':'❚❚'}
+t.onclick=function(){if(v.paused){v.muted=false;m.textContent='🔊';v.play()}else{v.pause()}sync()};
 m.onclick=function(){v.muted=!v.muted;m.textContent=v.muted?'🔇':'🔊'};
-f.onclick=function(){if(document.fullscreenElement){document.exitFullscreen()}else if(v.requestFullscreen){v.requestFullscreen()}};
 s.oninput=function(){if(v.duration)v.currentTime=s.value/1000*v.duration};
 v.addEventListener('timeupdate',sync);v.addEventListener('play',sync);v.addEventListener('pause',sync);
 })();
