@@ -9,33 +9,49 @@
 <link rel="stylesheet" href="main.css">
 <style>
 html,body{margin:0;background:#0c1a14}
-.pf-video{background:#0c1a14;position:relative}
-.pf-video video{display:block;width:100%;max-height:78vh;object-fit:cover;background:#0c1a14}
-.pf-video-bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 16px 16px;background:#0c1a14}
-.pf-video-bar button{background:#14432f;color:#eaf3ee;border:0;border-radius:999px;width:42px;height:42px;font-size:15px;cursor:pointer}
-.pf-video-bar span{color:#9fb5a8;font:13px/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-@media (max-width:640px){.pf-video video{max-height:52vh}}
+.pf-wrap{background:#0c1a14;padding:18px 16px 26px;display:flex;justify-content:center}
+.pf-player{position:relative;width:100%;max-width:900px;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.pf-player video{display:block;width:100%;max-height:76vh;background:#000}
+.pf-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:24px;cursor:pointer;display:none}
+.pf-ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font:13px/1 system-ui,sans-serif}
+.pf-ctl button{background:none;border:0;color:#fff;font-size:15px;cursor:pointer;padding:4px}
+#seek{flex:1;height:4px;-webkit-appearance:none;appearance:none;background:rgba(255,255,255,.35);border-radius:99px;outline:none}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;cursor:pointer}
+#seek::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff;cursor:pointer}
+#time{min-width:42px;text-align:center;opacity:.9}
 </style>
 </head>
 <body>
-<div class="pf-video">
-  <video id="pfVideo" autoplay muted loop playsinline preload="metadata">
-    <source src="Sama-Ali-Portfolio-Walkthrough-v2-bc55b0e8.mp4" type="video/mp4">
-  </video>
-  <div class="pf-video-bar">
-    <button id="pfToggle" type="button" aria-label="Play or pause">❚❚</button>
-    <button id="pfSound" type="button" aria-label="Sound on or off">🔇</button>
-    <span>Portfolio walkthrough</span>
+<div class="pf-wrap">
+  <div class="pf-player">
+    <video id="pfv" autoplay muted loop playsinline preload="metadata">
+      <source src="Sama-Ali-Portfolio-Walkthrough-v2-bc55b0e8.mp4" type="video/mp4">
+    </video>
+    <button class="pf-big" id="pfbig" aria-label="Play">▶</button>
+    <div class="pf-ctl">
+      <button id="pft" aria-label="Play or pause">❚❚</button>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+      <span id="time">0:00</span>
+      <button id="pfm" aria-label="Sound on or off">🔇</button>
+      <button id="pff" aria-label="Fullscreen">⛶</button>
+    </div>
   </div>
 </div>
 <div id="root"></div>
 <script src="main.js"></script>
 <script>
 (function(){
-  var v=document.getElementById('pfVideo'),t=document.getElementById('pfToggle'),s=document.getElementById('pfSound');
-  if(!v||!t||!s)return;
-  t.onclick=function(){if(v.paused){v.play();t.textContent='❚❚';}else{v.pause();t.textContent='▶';}};
-  s.onclick=function(){v.muted=!v.muted;s.textContent=v.muted?'🔇':'🔊';};
+var v=document.getElementById('pfv'),t=document.getElementById('pft'),m=document.getElementById('pfm'),f=document.getElementById('pff'),s=document.getElementById('seek'),tm=document.getElementById('time'),b=document.getElementById('pfbig');
+if(!v)return;
+function fmt(x){var m=Math.floor(x/60),q=Math.floor(x%60);return m+':'+(q<10?'0':'')+q}
+function sync(){if(v.duration){s.value=Math.round(v.currentTime/v.duration*1000);tm.textContent=fmt(v.currentTime)}b.style.display=v.paused?'block':'none'}
+t.onclick=function(){v.paused?v.play():v.pause();sync()};
+b.onclick=function(){v.play()};
+v.onclick=function(){v.paused?v.play():v.pause();sync()};
+m.onclick=function(){v.muted=!v.muted;m.textContent=v.muted?'🔇':'🔊'};
+f.onclick=function(){if(document.fullscreenElement){document.exitFullscreen()}else if(v.requestFullscreen){v.requestFullscreen()}};
+s.oninput=function(){if(v.duration)v.currentTime=s.value/1000*v.duration};
+v.addEventListener('timeupdate',sync);v.addEventListener('play',sync);v.addEventListener('pause',sync);
 })();
 </script>
 </body>
